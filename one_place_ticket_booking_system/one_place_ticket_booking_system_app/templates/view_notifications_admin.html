@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Notifications</title>
+    {% include 'admin_header.html' %}
+</head>
+<body>
+
+<div class="bradcam_area breadcam_bg overlay2">
+    <h3>View Notifications</h3>
+</div>
+
+<section class="m-2 h-50">
+    {% if notification %}
+    <table class="table table-bordered">
+        <thead class="table-primary">
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Date</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for notification in notification %}
+        <tr>
+            <td>{{ notification.id }}</td>
+            <td>{{ notification.title }}</td>
+            <td class="text-wrap">{{ notification.description }}</td>
+            <td>{{ notification.date }}</td>
+            <td><a href="{% url 'delete_notifications' id=notification.id %}" onclick="return confirm('Do You Really Want To Delete?')" style="color:red;">Delete</a></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="d-flex justify-content-center align-items-center" style="margin-bottom:150px">
+        <div class="alert alert-info">
+            <i class="fas fa-bell-slash"></i> No Notifications Available.
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+{% include 'footer.html' %}
+<!-- Include Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+</body>
+</html>

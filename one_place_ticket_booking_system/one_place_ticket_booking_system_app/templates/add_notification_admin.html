@@ -1,0 +1,50 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+{% load static %}
+{% include 'admin_header.html' %}
+
+<div class="bradcam_area breadcam_bg overlay2">
+    <h3>Add Notifications</h3>
+</div>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <h2 class="contact-title">Add Notification</h2>
+            </div>
+            <div class="col-lg-8">
+                    <form method="POST" action="">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                     <label for="title">Notification Title</label>
+                                    <input class="form-control valid" name="title" id="title" type="text"
+                                           onfocus="this.placeholder = ''" onblur="this.placeholder = 'Notification Title'"
+                                           placeholder="Title" required>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for name="description">Description</label>
+                                    <textarea class="form-control w-100 valid" name="description" id="description"
+                                              cols="40" rows="6"
+                                              onfocus="this.placeholder = ''" onblur="this.placeholder = 'Description'"
+                                              placeholder="Description" required></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group mt-3">
+                            <button type="submit" class="genric-btn success-border">Submit</button>
+                        </div>
+                        {{ msg }}
+                    </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include 'footer.html' %}

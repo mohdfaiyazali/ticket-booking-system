@@ -1,0 +1,51 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <title>View Notifications</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+    {% include 'customer_header.html' %}
+
+    <div class="bradcam_area breadcam_bg overlay2">
+        <h3>View Notifications</h3>
+    </div>
+
+    <section class="m-2 h-50">
+        {% if notification %}
+            <table class="table table-bordered">
+                <thead class="table-primary">
+                    <tr>
+                        <td>Id</td>
+                        <td>Title</td>
+                        <td>Description</td>
+                        <td>Date</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for notification in notification %}
+                    <tr>
+                        <td>{{ notification.id }}</td>
+                        <td>{{ notification.title }}</td>
+                        <td>{{ notification.description }}</td>
+                        <td>{{ notification.date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+<div class="d-flex justify-content-center align-items-start" style="height: 300px;">
+    <div class="alert alert-info mt-3">
+        <i class="fas fa-bell-slash"></i> No Notifications Available.
+    </div>
+</div>
+        {% endif %}
+    </section>
+
+    {% include 'footer.html' %}
+</body>
+</html>

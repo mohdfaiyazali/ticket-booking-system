@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Customer</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+{% load static %}
+{% include 'admin_header.html' %}
+
+<div class="bradcam_area breadcam_bg overlay2">
+    <h3>View Customer</h3>
+</div>
+
+<section class="m-2">
+    <div class="row">
+        {% for customer in customer %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-lg p-2 mb-3 bg-white rounded border-0" style="height: 450px; overflow: hidden;">
+
+                <!-- Customer Image -->
+                <img src="{{ customer.image.url }}" class="card-img-top rounded-top"
+                     style="width: 100%; height: 150px; object-fit: cover; border-radius: 5px 5px 0 0;"
+                     alt="Customer Image">
+
+                <!-- Name (NOT Scrollable) -->
+                <div class="text-center mt-2">
+                    <h5 class="text-primary mb-0">
+                        <i class="fas fa-user"></i> {{ customer.name }}
+                    </h5>
+                </div>
+
+                <!-- Scrollable Content -->
+                <div class="card-body py-2 px-3 text-left" style="overflow-y: auto; max-height: 220px;">
+                    <p class="text-dark mb-1"><i class="fas fa-envelope text-primary"></i> <strong>Email:</strong>
+                        {{ customer.email }}</p>
+                    <p class="text-dark mb-1"><i class="fas fa-home text-success"></i> <strong>Address:</strong>
+                        {{ customer.address }}</p>
+                    <p class="text-dark mb-1"><i class="fas fa-map-pin text-info"></i> <strong>Pincode:</strong>
+                        {{ customer.pincode }}</p>
+                    <p class="text-dark mb-1"><i class="fas fa-city text-danger"></i> <strong>City:</strong>
+                        {{ customer.city }}</p>
+                    <p class="text-dark mb-1"><i class="fas fa-calendar-alt text-warning"></i> <strong>DOB:</strong>
+                        {{ customer.dob }}</p>
+                    <p class="text-dark mb-1"><i class="fas fa-venus-mars text-info"></i> <strong>Gender:</strong>
+                        {{ customer.gender }}</p>
+
+                    <p class="text-dark mb-1"><i class="fas fa-info-circle text-secondary"></i>
+                        <strong>Status:</strong>
+                        {% if customer.status == 'Accepted' %}
+                        <span class="text-success"><i class="fas fa-check-circle"></i> {{ customer.status }}</span>
+                        {% elif customer.status == 'Rejected' %}
+                        <span class="text-danger"><i class="fas fa-times-circle"></i> {{ customer.status }}</span>
+                        {% else %}
+                    <div class="d-flex mt-2">
+                        <a href="{% url 'accept_customer' id=customer.id %}" class="btn btn-success btn-sm me-2">
+                            <i class="fas fa-thumbs-up"></i> Accept
+                        </a>
+                        <a href="{% url 'reject_customer' id=customer.id %}" class="btn btn-danger btn-sm">
+                            <i class="fas fa-thumbs-down"></i> Reject
+                        </a>
+                    </div>
+                        {% endif %}
+                    </p>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+
+
+
+
+{% include 'footer.html' %}
+
+</body>
+</html>
